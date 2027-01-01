@@ -1,0 +1,15 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.apptrovo/mcp-server",
+  "title": "AppTrovo for sellers",
+  "description": "List, update and price the self-hosted apps you sell on AppTrovo, and check your sales.",
+  "version": "1.0.0",
+  "websiteUrl": "https://apptrovo.com",
+  "repository": {
+    "url": "https://github.com/apptrovo/mcp-server",
+    "source": "github"
+  },
+  "remotes": [
+    { "type": "streamable-http", "url": "https://apptrovo.com/mcp/author" }
+  ]
+}
