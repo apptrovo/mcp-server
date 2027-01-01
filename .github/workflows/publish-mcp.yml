@@ -1,0 +1,32 @@
+name: Publish to MCP Registry
+
+# Started by hand: Actions > Publish to MCP Registry > Run workflow.
+# For a new release, raise "version" in server.json first.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  id-token: write # signs in to the registry as this organization, no stored token
+
+jobs:
+  publish:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Download and verify mcp-publisher
+        run: |
+          set -euo pipefail
+          curl --fail --location --silent --show-error --output mcp-publisher.tar.gz \
+            https://github.com/modelcontextprotocol/registry/releases/download/v1.8.68/mcp-publisher_linux_amd64.tar.gz
+          echo "fa5afe0e023bebf4e009d22a719542de96854914d0337d4e619867196c31f362  mcp-publisher.tar.gz" | sha256sum --check
+          tar xzf mcp-publisher.tar.gz mcp-publisher
+
+      - run: ./mcp-publisher validate
+      - run: ./mcp-publisher login github-oidc
+      - run: ./mcp-publisher publish
